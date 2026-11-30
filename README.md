@@ -1,6 +1,6 @@
 # owner888/php-http
 
-Zero-dependency pure-PHP 8.3+ coroutine event loop (`stream_select` / PHP 8.6 `Io\Poll` + `Fiber`), non-blocking DNS and TLS sockets, HTTP/1.1 & HTTP/2 client (ALPN negotiation, HPACK header compression, multiplexed streams, connection pools, gzip decompression, HTTP `CONNECT` & SOCKS5 proxies, chunked upload progress), and WebSocket client.
+Pure-PHP 8.3+ HTTP/1.1 & HTTP/2 client (ALPN negotiation, HPACK header compression, multiplexed streams, connection pools, gzip decompression, HTTP `CONNECT` & SOCKS5 proxies, chunked upload progress), and WebSocket client. Socket I/O, DNS, TLS, Fibers and scheduling are provided by the standalone [owner888/php-async](https://github.com/owner888/php-async) dependency, with no HTTP-owned event loop.
 
 Shared by [MyPHP](https://github.com/owner888/myphp) and [pig](https://github.com/owner888/pig). No `ext-curl` or C extension required beyond PHP's standard `ext-openssl`.
 
@@ -42,16 +42,9 @@ Async::run(function (): void {
 });
 ```
 
-### Embedding inside a GUI Event Loop (`Loop::turn()`)
+### Embedding in an existing event loop
 
-When a host framework (such as a native GUI run loop) owns the main thread, drive the loop without blocking via `Loop::turn()`:
-
-```php
-use Owner888\Async\Loop;
-
-// Inside your 2ms GUI timer callback while requests are in flight:
-Loop::get()->turn();
-```
+The `owner888/php-async` dependency owns all readiness watchers, timers, and deferred callbacks. Standalone clients use its native loop; hosts such as Workerman can install their own `Scheduler` once and call `HttpClient::send()` or `follow()` inside the host Fiber. No secondary loop is created. See [php-async's embedding guide](https://github.com/owner888/php-async#embed-in-an-existing-event-loop) for the Revolt adapter and GUI integration.
 
 ### Proxies & Custom CA Certificates
 
