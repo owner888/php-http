@@ -138,6 +138,11 @@ final class SchedulerTest extends TestCase
                 return $this->host->delay($seconds, $callback);
             }
 
+            public function repeat(float $seconds, Closure $callback): string
+            {
+                return $this->host->repeat($seconds, $callback);
+            }
+
             #[\Override]
             public function onReadable($stream, Closure $callback): string
             {
