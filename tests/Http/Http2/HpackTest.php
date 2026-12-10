@@ -94,6 +94,8 @@ final class HpackTest extends TestCase
         $block = (new HpackEncoder())->encode($headers);
 
         $this->assertSame($headers, (new HpackDecoder())->decode($block));
+        $plainBlock = (new HpackEncoder(huffman: false))->encode($headers);
+        $this->assertSame($headers, (new HpackDecoder())->decode($plainBlock));
         // A full static match is one byte; a credential is never indexed (0001xxxx).
         $this->assertSame("\x83", (new HpackEncoder())->encode([[':method', 'POST']]));
         $this->assertSame(0x10, ord((new HpackEncoder())->encode([['authorization', 'x']])[0]) & 0xf0);
