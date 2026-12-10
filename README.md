@@ -1,6 +1,6 @@
 # owner888/php-http
 
-Pure-PHP 8.3+ HTTP/1.1 & HTTP/2 client (ALPN negotiation, HPACK header compression, multiplexed streams, connection pools, gzip decompression, HTTP `CONNECT` & SOCKS5 proxies, chunked upload progress), and WebSocket client. Socket I/O, DNS, TLS, Fibers and scheduling are provided by the standalone [owner888/php-async](https://github.com/owner888/php-async) dependency, with no HTTP-owned event loop.
+Pure-PHP 8.3+ HTTP/1.1 & HTTP/2 client (ALPN negotiation, HPACK header compression, multiplexed streams, connection pools, gzip decompression, HTTP `CONNECT` & SOCKS5 proxies, chunked upload progress), and WebSocket client. HPACK decoding can reuse a bounded, read-only header block on the same connection; dynamic table mutations invalidate it, and custom or credential headers and never-indexed fields are excluded. Socket I/O, DNS, TLS, Fibers and scheduling are provided by the standalone [owner888/php-async](https://github.com/owner888/php-async) dependency, with no HTTP-owned event loop.
 
 Shared by [MyPHP](https://github.com/owner888/myphp) and [pig](https://github.com/owner888/pig). No `ext-curl` or C extension required beyond PHP's standard `ext-openssl`.
 
